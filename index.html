@@ -1,68 +1,2264 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>[每日安全学术简报] 2026-12-21 网络安全/数据安全/AI安全精选</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安全学术监测门户 | Security Insight</title>
+  <style>
+    :root {
+      --bg-canvas: #f4f6fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-sidebar: #0f172a;
+      --bg-sidebar-hover: #1e293b;
+      --bg-sidebar-active: #1d4ed8;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-sidebar: #cbd5e1;
+      --text-sidebar-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --cat-net-bg: #eff6ff;
+      --cat-net-fg: #1d4ed8;
+      --cat-net-bd: #bfdbfe;
+      --cat-ai-bg: #f5f3ff;
+      --cat-ai-fg: #6d28d9;
+      --cat-ai-bd: #ddd6fe;
+      --cat-data-bg: #ecfeff;
+      --cat-data-fg: #0e7490;
+      --cat-data-bd: #a5f3fc;
+
+      --pri-high-bg: #fef2f2;
+      --pri-high-fg: #b91c1c;
+      --pri-high-bd: #fecaca;
+      --pri-mid-bg: #fffbeb;
+      --pri-mid-fg: #b45309;
+      --pri-mid-bd: #fde68a;
+      --pri-low-bg: #ecfdf5;
+      --pri-low-fg: #047857;
+      --pri-low-bd: #a7f3d0;
+
+      --src-daily-bg: #f0fdfa;
+      --src-daily-fg: #0f766e;
+      --src-daily-bd: #99f6e4;
+      --src-weekly-bg: #eef2ff;
+      --src-weekly-fg: #4338ca;
+      --src-weekly-bd: #c7d2fe;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --sidebar-w: 256px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    mark {
+      background: #fef08a;
+      color: #713f12;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.22s ease;
+    }
+
+    .brand {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sidebar-muted);
+      margin-top: 2px;
+    }
+
+    .sidebar-section {
+      padding: 16px 12px 8px;
+    }
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-sidebar-muted);
+      padding: 0 8px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text-sidebar);
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      text-align: left;
+      font-family: inherit;
+    }
+    .nav-btn:hover {
+      background: var(--bg-sidebar-hover);
+      color: #fff;
+    }
+    .nav-btn.active {
+      background: var(--bg-sidebar-active);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.4);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .nav-count {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      min-width: 26px;
+      text-align: center;
+    }
+    .nav-btn.active .nav-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .sidebar-stats {
+      margin: 12px 12px 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-sidebar);
+    }
+    .sidebar-stat-val {
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .sidebar-stat-val.dup {
+      color: #38bdf8;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 14px 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 11.5px;
+      color: var(--text-sidebar-muted);
+      line-height: 1.5;
+    }
+    .sidebar-footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .sidebar-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Overlay for mobile drawer */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 35;
+    }
+    .drawer-overlay.show { display: block; }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .page-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .page-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      font-family: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+    .btn-danger-ghost {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fff;
+    }
+    .btn-danger-ghost:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    .content {
+      padding: 20px 24px 48px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.high { color: #b91c1c; }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 16px;
+    }
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .panel-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.stats-table th,
+    table.stats-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.stats-table th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      white-space: nowrap;
+    }
+    table.stats-table td.num,
+    table.stats-table th.num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.stats-table tr.total-row td {
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border-bottom: 0;
+      color: var(--text-primary);
+    }
+
+    .trend-prose {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .trend-prose strong { color: var(--text-primary); }
+    .window-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      display: none;
+    }
+    .search-clear:hover { background: var(--border); color: var(--text-primary); }
+    .search-clear.show { display: inline-flex; }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .chip:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+    .chip.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #fff;
+    }
+    .chip.pri-high.active { background: #b91c1c; border-color: #b91c1c; }
+    .chip.pri-mid.active { background: #b45309; border-color: #b45309; }
+    .chip.pri-low.active { background: #047857; border-color: #047857; }
+    .chip.view-daily.active { background: #0f766e; border-color: #0f766e; }
+    .chip.view-weekly.active { background: #4338ca; border-color: #4338ca; }
+
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Cards */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.18s, border-color 0.18s;
+      border-left: 4px solid var(--border-strong);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .card.cat-网络安全 { border-left-color: #2563eb; }
+    .card.cat-AI安全 { border-left-color: #7c3aed; }
+    .card.cat-数据安全 { border-left-color: #0891b2; }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-cat-net { background: var(--cat-net-bg); color: var(--cat-net-fg); border-color: var(--cat-net-bd); }
+    .badge-cat-ai { background: var(--cat-ai-bg); color: var(--cat-ai-fg); border-color: var(--cat-ai-bd); }
+    .badge-cat-data { background: var(--cat-data-bg); color: var(--cat-data-fg); border-color: var(--cat-data-bd); }
+
+    .badge-pri-high { background: var(--pri-high-bg); color: var(--pri-high-fg); border-color: var(--pri-high-bd); }
+    .badge-pri-mid { background: var(--pri-mid-bg); color: var(--pri-mid-fg); border-color: var(--pri-mid-bd); }
+    .badge-pri-low { background: var(--pri-low-bg); color: var(--pri-low-fg); border-color: var(--pri-low-bd); }
+
+    .badge-src-daily { background: var(--src-daily-bg); color: var(--src-daily-fg); border-color: var(--src-daily-bd); }
+    .badge-src-weekly { background: var(--src-weekly-bg); color: var(--src-weekly-fg); border-color: var(--src-weekly-bd); }
+
+    .badge-meta {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+    .badge-venue {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .card-title-zh {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+      line-height: 1.4;
+    }
+    .card-title-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 11px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .card-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .card-summary strong { color: var(--text-primary); }
+
+    .card-details {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card.expanded .card-details {
+      display: flex;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .detail-label {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .detail-val {
+      color: var(--text-secondary);
+    }
+    .detail-box-std {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #2563eb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.8px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .detail-box-std .std-head {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .tag-pill {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-close {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+    }
+    .modal-close:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .modal-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 0 20px;
+      gap: 6px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg-subtle);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: #fff;
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+    .field textarea.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      min-height: 180px;
+    }
+    .helper-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      box-shadow: var(--shadow-lg);
+      max-width: 340px;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #3b82f6;
+    }
+    .toast.success { border-left-color: #10b981; }
+    .toast.warn { border-left-color: #f59e0b; }
+    .toast.error { border-left-color: #ef4444; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-toggle { display: inline-flex; }
+      .topbar { padding: 10px 14px; }
+      .content { padding: 14px 14px 40px; }
+      .detail-row { grid-template-columns: 1fr; gap: 2px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-value { font-size: 22px; }
+      .page-meta { display: none; }
+    }
+  </style>
 </head>
 <body>
-<h1>[每日安全学术简报] 2026-12-21 网络安全/数据安全/AI安全精选</h1>
-<p><strong>在线监测门户：</strong><a href="安全学术监测门户.html">安全学术监测门户（点击打开）</a>　说明：门户与本文件同目录部署时链接直接可用；部署到内网后请将此处替换为固定网址。</p>
-<p><strong>覆盖窗口：</strong>2026-12-20 14:15 ～ 2026-12-21 14:20（北京时间，过去24小时）<br>
-<strong>本期概览：</strong>arXiv 今日公告批次（12-21）共 61 条新发布（含跨列），精选 4 篇详读（高 3、中 1）；IACR ePrint 最新发表 12-16、NIST 最新更新 12-14，窗口内无新增；会议站点无新出版。</p>
+  <div class="app-shell">
+    <div id="drawerOverlay" class="drawer-overlay"></div>
 
-<h2>详读条目（按建议关注程度排序）</h2>
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="分类导航">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">安全学术监测门户</div>
+          <div class="brand-sub">Security Insight · 2026-12-21</div>
+        </div>
+      </div>
 
-<h3>1. AuthDiff：测量与约束 LLM 代理的授权漂移（AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents）</h3>
-<p><a href="https://arxiv.org/abs/2612.29904">详细信息</a> ｜ 发布日期：2026-12-21（arXiv 公告；ICLR 2027 已接收） ｜ 分类：AI安全 ｜ <strong>建议关注程度：高</strong>（顶会接收，直击代理授权治理盲区，指标可复现）</p>
-<ul>
-<li><strong>研究结论：</strong>动态授权系统中普遍存在授权漂移——评估的 11 个代理模型在 Progent 下全部出现漂移；在线守卫在 GPT-5.6-Luna 上将每次更新的漂移事件减少 86.9%，成功任务数不变。</li>
-<li><strong>关键技术和指标：</strong>定义"授权漂移"（ successive 策略更新在无受信授予支持下允许最初被拒绝的请求）；AuthDiff 对每次更新前后的同一请求决策做差分，将扩权与初始策略及受信授予比对，在线守卫拒绝被标记的更新；在 Progent 与 DRIFT 两个动态授权系统中均观测到漂移。</li>
-<li><strong>解决的问题：</strong>现有代理安全评估只看攻击成功率与任务完成率，策略自身变化无人测量；即使任务成功、注入失败，监控器仍可能放行超出初始授权边界的消息、文件修改或转账。</li>
-<li><strong>适用场景：</strong>LLM 代理动态授权监控、企业代理权限治理、代理安全评估基准。</li>
-<li><strong>技术影响（分析判断）：</strong>与代理商务权益消耗、MCP 过期授权研究互补——授权不仅要在初始授予时正确，还须在整个执行过程持续受约束。</li>
-<li><strong>未来的研究展望：</strong>更多授权系统与模型覆盖、漂移度量标准化、与受信授予链结合。</li>
-</ul>
+      <div class="sidebar-section">
+        <div class="sidebar-label">领域分类</div>
+        <nav class="nav-list" id="categoryNav"></nav>
+      </div>
 
-<h3>2. 视觉消除的幻觉：图像、文档与容器涂抹失效的实证安全分析及安全涂抹形式化框架（The Illusion of Visual Erasure: An Empirical Security Analysis of Image, Document, and Container Redaction Failures, and a Formal Framework for Safe Redaction）</h3>
-<p><a href="https://arxiv.org/abs/2612.30426">详细信息</a> ｜ 发布日期：2026-12-21（arXiv 公告） ｜ 分类：数据安全 ｜ <strong>建议关注程度：高</strong>（对日常数据脱敏流程有即时影响，PoC 可复现）</p>
-<ul>
-<li><strong>研究结论：</strong>常用视觉涂抹并非不可逆消除——ImageMagick 模糊/像素化与 GIMP 2.10 高斯模糊可被 100.0% 恢复字符；ShareX 默认像素化破解率 98.75%、ksnip 四遍 IIR 模糊 82.50%；WhatsApp JPEG 转码后仍保留 97.6%/89.3% 荧光笔痕迹并支持 100% Depix 精确恢复。</li>
-<li><strong>关键技术和指标：</strong>形式化 ε-不可逆视觉涂抹；6 种确定性合成攻击 + 覆盖 8 个桌面/PDF 工具、6 个开源代码库、Windows/Android/iOS/Discord/WhatsApp 15 组真实截屏、7 编解码器矩阵、6 字体×3 实体（N=1000）语料的实证；归纳三层失效：保信号滤镜、泄漏覆盖层与度量信道（未切除的 PDF 文本、8-bit alpha 荧光笔、不透明覆盖框上的比例字宽 oracle）、容器持久化缺陷（PNG IEND 后未截断的 DEFLATE 流等）。</li>
-<li><strong>解决的问题：</strong>实务把模糊/马赛克/覆盖当作不可逆擦除边界，实际部署工作流普遍违反信息论保证。</li>
-<li><strong>适用场景：</strong>文档/图像脱敏合规、敏感信息发布审查、隐私保护工具选型与取证。</li>
-<li><strong>技术影响（分析判断）：</strong>直接推翻"打码即安全"的默认假设；企业脱敏应改用像素级移除+重编码并校验容器清理。</li>
-<li><strong>未来的研究展望：</strong>安全涂抹流水线自动化、涂抹有效性验证标准化。</li>
-</ul>
+      <div class="sidebar-stats">
+        <div class="sidebar-stat-row">
+          <span>去重后总条数</span>
+          <span class="sidebar-stat-val" id="sbUniqueCount">0</span>
+        </div>
+        <div class="sidebar-stat-row">
+          <span>已合并重复条数</span>
+          <span class="sidebar-stat-val dup" id="sbMergedCount">0</span>
+        </div>
+        <div class="sidebar-stat-row">
+          <span>每周周报来源</span>
+          <span class="sidebar-stat-val" id="sbWeeklyCount">0</span>
+        </div>
+        <div class="sidebar-stat-row">
+          <span>每日简报来源</span>
+          <span class="sidebar-stat-val" id="sbDailyCount">0</span>
+        </div>
+      </div>
 
-<h3>3. 休眠代理：通过情绪操纵对 VLM 多代理系统的隐蔽跨代理攻击（Dormant Agent: Stealthy Cross-Agent Attacks in VLM-Based Multi-Agent Systems via Emotion Steering）</h3>
-<p><a href="https://arxiv.org/abs/2612.30602">详细信息</a> ｜ 发布日期：2026-12-21（arXiv 公告） ｜ 分类：AI安全 ｜ <strong>建议关注程度：高</strong>（新型隐蔽跨代理攻击，对多代理部署有直接警示）</p>
-<ul>
-<li><strong>研究结论：</strong>攻击者仅控制客户端接口输入图像，即可让未被恶意微调的下游"休眠代理"表现出指定行为；多个 VLM 与多模态数据集上攻击有效（页面摘要截断，未引用具体成功率）。</li>
-<li><strong>关键技术和指标：</strong>Emotion-Steering Visual Attack——只操纵上游图像，把 VLM 引向目标情绪表达模式，使自然且任务一致的代理间消息携带隐蔽情绪信号，规避消息检查；休眠代理仅需在其知识库植入一个 crafted 条目：普通通信下休眠，消息携带情绪信号时被检索激活，驱动代理输出攻击者指定内容。</li>
-<li><strong>解决的问题：</strong>攻击者无法直接构造发给下游代理的消息，且代理间消息受检查、显式触发器会暴露；情绪/风格侧信道成为隐蔽激活路径。</li>
-<li><strong>适用场景：</strong>多代理系统安全评估、知识库供应链审查、代理间通信监控。</li>
-<li><strong>技术影响（分析判断）：</strong>攻击面从"提示内容"扩展到"情绪/风格侧信道"与知识库条目，现有消息异常检测可能未覆盖。</li>
-<li><strong>未来的研究展望：</strong>情绪信号隐蔽信道检测、知识库条目来源与完整性验证。</li>
-</ul>
+      <div class="sidebar-footer">
+        <div>已整合：<strong>2026-12-20 周报</strong>（8 条）与 <strong>2026-12-21 日报</strong>（5 条）</div>
+        <div style="margin-top:6px;">本地浏览器持久化 · 内置 URL 归一化去重</div>
+        <div style="margin-top:6px;">
+          <a href="https://github.com/panyangmei1985-design/security-insight" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
+      </div>
+    </aside>
 
-<h3>4. CloudCover：微服务部署中多跳网络连接的强制执行（CloudCover: Enforcement of Multi-Hop Network Connections in Microservice Deployments）</h3>
-<p><a href="https://arxiv.org/abs/2612.29902">详细信息</a> ｜ 发布日期：2026-12-21（arXiv 公告；注明：原发表于 ACSAC 2024，本次为 arXiv 新上传，非本周新成果） ｜ 分类：网络安全 ｜ <strong>建议关注程度：中</strong>（成熟工程方案，非本周新成果）</p>
-<ul>
-<li><strong>研究结论：</strong>部署级控制流完整性校验可在不修改微服务代码的前提下缓解多跳微服务威胁；在 Istio 开源示例与 10,000 请求/秒合成负载下评估，适用于真实部署。</li>
-<li><strong>关键技术和指标：</strong>verification-in-the-loop 访问控制；对微服务操作与行为做部署级整体分析，以控制流完整性检查覆盖多跳依赖链威胁。</li>
-<li><strong>解决的问题：</strong>现有访问控制机制无法刻画多跳依赖链等复杂依赖结构，微服务部署暴露于对抗性操作与影响。</li>
-<li><strong>适用场景：</strong>云原生微服务访问控制、服务网格（Istio 类）安全加固、东西向流量治理。</li>
-<li><strong>技术影响（分析判断）：</strong>工程参考价值明确，但属旧会议论文上传，时效性打折。</li>
-<li><strong>未来的研究展望：</strong>与零信任架构结合、动态策略更新。</li>
-</ul>
+    <!-- Main Area -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menuToggle" class="menu-toggle" aria-label="打开菜单">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+          </button>
+          <div>
+            <div class="page-heading">网络安全 / 数据安全 / AI安全 监测看板</div>
+            <div class="page-meta">覆盖 2026-12-11 至 2026-12-18 核实文献与 NIST 官方标准（周报 2026-12-20 + 日报 2026-12-21）</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="btnOpenImport">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            导入 / 新增条目
+          </button>
+          <button type="button" class="btn" id="btnExportJson">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            导出 JSON
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="btnOpenReset" title="重置为初始核实数据">
+            重置数据
+          </button>
+        </div>
+      </header>
 
-<h2>站点核验情况</h2>
-<ul>
-<li><strong>arXiv：</strong>12-21 公告批次 61 条（今早核验时最新批次仍为 12-18，本次实时核验确认新批次已发布）；精选 4 篇详读，其余 57 条标题清单可按需索取。</li>
-<li><strong>IACR ePrint：</strong>最新发表 12-16，窗口内无更新。</li>
-<li><strong>NIST CSRC：</strong>最新更新 12-14（IR 8624），窗口内无更新。</li>
-<li><strong>CVPR/CVF、USENIX、IEEE S&amp;P、ACM CCS、NDSS：</strong>今日已核验，无窗口内新出版。</li>
-<li><strong>NeurIPS / ICLR（OpenReview）/ RSAC：</strong>本次未能核验（页面提取不完整／动态渲染／反爬拦截）。</li>
-</ul>
+      <main class="content">
+        <!-- KPI Strip -->
+        <section class="kpi-grid" aria-label="核心统计">
+          <div class="kpi-card">
+            <div class="kpi-label">去重后总条数</div>
+            <div class="kpi-value accent" id="kpiTotal">0</div>
+            <div class="kpi-sub">跨周报与日报归一化合并</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">已合并重复条数</div>
+            <div class="kpi-value" id="kpiMerged">0</div>
+            <div class="kpi-sub">自动忽略大小写域名、#锚点与尾斜杠</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">高优先级条目</div>
+            <div class="kpi-value high" id="kpiHigh">0</div>
+            <div class="kpi-sub" id="kpiHighSub">建议重点跟踪</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">当前筛选命中</div>
+            <div class="kpi-value" id="kpiFiltered">0</div>
+            <div class="kpi-sub" id="kpiFilteredSub">全部视图</div>
+          </div>
+        </section>
+
+        <!-- Top Overview -->
+        <section class="overview-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">本期统计表格</h2>
+              <span class="panel-badge">实时去重统计</span>
+            </div>
+            <div class="table-wrap">
+              <table class="stats-table">
+                <thead>
+                  <tr>
+                    <th>领域</th>
+                    <th class="num">周报</th>
+                    <th class="num">日报</th>
+                    <th class="num">去重总计</th>
+                    <th class="num">高优</th>
+                    <th>核心聚焦</th>
+                  </tr>
+                </thead>
+                <tbody id="statsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">技术趋势与核心研判</h2>
+              <span class="panel-badge">2026-12-20 / 2026-12-21</span>
+            </div>
+            <p class="trend-prose">
+              近期研究成果呈现出三个清晰的跨领域演进趋势：其一，<strong>LLM 基础设施与共享资源的侧信道风险显性化</strong>，共享 RAG 向量索引及推理基础设施的物理页访问模式成为新的跨租户信息泄露面，且空间路由隐藏开销高达 14×–69×，说明传统内存隔离已不足以划定隐私边界；同时循环语言模型的递归计算深度也构成暴露的隐私攻击面。其二，<strong>AI 智能体安全正从单点提示词防护转向系统级授权、规约验证与内省式服务</strong>，无论智能体商务中的未授权权益消耗、LTL 运行时监控的语言表达上限，还是 SafeServe 将防线下沉至推理服务层，都凸显出确定性引用监控与基础设施内省的必要性。其三，<strong>软件、硬件与大模型供应链基础治理持续强化</strong>，NIST 推进硬件 CPE/CVSS 更新研讨（IR 8624）并发布预测式 SI 控制叠加草案（IR 8605A），学术界则同步加强内核模糊测试、CI/CD 流水线攻击建模与模型权重编辑取证（EditForensics）。
+            </p>
+            <div class="window-note">
+              <strong>2026-12-21 窗口说明：</strong>过去 24 小时（2026-12-20 至 2026-12-21，适逢周末）arXiv 及各大顶会暂无新发布条目。为保障研究跟踪连续性，当日简报补充了最近发布周期（2026-12-11 至 2026-12-18）内已核实的 5 条高价值学术成果与 NIST 官方标准草案，并均已标注实际发布日期。
+            </div>
+          </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filter-bar" aria-label="检索与筛选">
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="searchInput" type="search" class="search-input" placeholder="搜索中英文标题、结论、指标、标签、来源或日期（实时高亮匹配）…" autocomplete="off" />
+              <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnExpandAll">全部展开</button>
+            <button type="button" class="btn btn-sm" id="btnCollapseAll">全部收起</button>
+          </div>
+
+          <div class="chips-row">
+            <div class="chip-group" id="viewFilters" role="group" aria-label="视图筛选">
+              <span class="chip-group-label">视图：</span>
+              <button type="button" class="chip active" data-view="全部">全部视图</button>
+              <button type="button" class="chip view-daily" data-view="日报">每日简报</button>
+              <button type="button" class="chip view-weekly" data-view="周报">每周周报</button>
+            </div>
+            <div class="chip-group" id="priorityFilters" role="group" aria-label="优先级筛选">
+              <span class="chip-group-label">优先级：</span>
+              <button type="button" class="chip active" data-priority="全部">全部</button>
+              <button type="button" class="chip pri-high" data-priority="高">高</button>
+              <button type="button" class="chip pri-mid" data-priority="中">中</button>
+              <button type="button" class="chip pri-low" data-priority="低">低</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results Toolbar -->
+        <div class="results-toolbar">
+          <div id="resultsSummary">正在加载条目…</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="sortSelect" style="font-size:12.5px;">排序：</label>
+            <select id="sortSelect" style="padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;font-size:12.5px;background:#fff;color:var(--text-primary);font-family:inherit;">
+              <option value="date_desc">发布日期（最新优先）</option>
+              <option value="priority_desc">优先级（高到低）</option>
+              <option value="date_asc">发布日期（最早优先）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cards Container -->
+        <section id="cardsContainer" class="cards-list" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Import / Add Modal -->
+  <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="importModalTitle">导入 / 新增监测条目</h3>
+        <button type="button" class="modal-close" data-close-modal="importModal" aria-label="关闭">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" data-tab="form">新增单条</button>
+        <button type="button" class="tab-btn" data-tab="json">批量导入 JSON</button>
+      </div>
+      <div class="modal-body">
+        <div id="tabFormPanel">
+          <form id="addItemForm" class="form-grid">
+            <div class="field full">
+              <label for="fTitleZh">中文标题 *</label>
+              <input id="fTitleZh" type="text" required placeholder="例如：某新型侧信道攻击分析" />
+            </div>
+            <div class="field full">
+              <label for="fTitleEn">英文原标题</label>
+              <input id="fTitleEn" type="text" placeholder="English Original Title" />
+            </div>
+            <div class="field">
+              <label for="fCategory">领域分类 *</label>
+              <select id="fCategory">
+                <option value="网络安全">网络安全</option>
+                <option value="数据安全">数据安全</option>
+                <option value="AI安全">AI安全</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fPriority">建议关注程度 *</label>
+              <select id="fPriority">
+                <option value="高">高</option>
+                <option value="中">中</option>
+                <option value="低">低</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDate">发布日期 *</label>
+              <input id="fDate" type="date" value="2026-12-21" required />
+            </div>
+            <div class="field">
+              <label for="fSourceTag">来源视图 *</label>
+              <select id="fSourceTag">
+                <option value="日报">日报</option>
+                <option value="周报">周报</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fVenue">发布机构 / 会议</label>
+              <input id="fVenue" type="text" placeholder="例如：arXiv cs.CR / NIST" />
+            </div>
+            <div class="field">
+              <label for="fUrl">官方原文 URL *</label>
+              <input id="fUrl" type="url" required placeholder="https://arxiv.org/abs/..." />
+            </div>
+            <div class="field full">
+              <label for="fConclusion">研究结论 *</label>
+              <textarea id="fConclusion" required placeholder="核心发现或最终结论"></textarea>
+            </div>
+            <div class="field full">
+              <label for="fMetrics">关键技术和指标描述</label>
+              <textarea id="fMetrics" placeholder="方法、技术路线及实验指标"></textarea>
+            </div>
+            <div class="field full">
+              <label for="fProblem">解决的问题</label>
+              <textarea id="fProblem" placeholder="针对的现有局限或痛点"></textarea>
+            </div>
+            <div class="field">
+              <label for="fScenario">适用场景</label>
+              <input id="fScenario" type="text" placeholder="适用系统或业务场景" />
+            </div>
+            <div class="field">
+              <label for="fTags">标签（逗号分隔）</label>
+              <input id="fTags" type="text" placeholder="LLM, 侧信道, 供应链" />
+            </div>
+            <div class="field full">
+              <label for="fImpact">技术影响</label>
+              <input id="fImpact" type="text" placeholder="对学术界与产业界的价值评估" />
+            </div>
+            <div class="field full">
+              <label for="fOutlook">未来的研究展望</label>
+              <input id="fOutlook" type="text" placeholder="现有不足及后续方向" />
+            </div>
+          </form>
+        </div>
+
+        <div id="tabJsonPanel" style="display:none;">
+          <div class="helper-text" style="margin-bottom:8px;">
+            粘贴 JSON 对象或数组（兼容每日简报中的 <code>可扩展 JSON 条目摘要</code> 字段：<code>title_zh</code>, <code>title_en</code>, <code>category</code>, <code>date</code>, <code>priority</code>, <code>url</code>, <code>source_tag</code> 及完整详情字段）。与现有条目 URL 相同者将自动归一化合并并累加「已合并重复条数」。
+          </div>
+          <div class="field">
+            <textarea id="jsonImportInput" class="mono" placeholder='[{"title_zh":"...","title_en":"...","category":"AI安全","date":"2026-12-21","priority":"高","url":"https://arxiv.org/abs/...","source_tag":"日报"}]'></textarea>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label class="btn btn-sm" style="cursor:pointer;">
+              选择本地 .json 文件
+              <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none;" />
+            </label>
+            <span class="helper-text" id="jsonFileLabel"></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="importModal">取消</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitImport">确认保存并去重</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="resetModalTitle">重置本地数据</h3>
+        <button type="button" class="modal-close" data-close-modal="resetModal" aria-label="关闭">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13.5px;color:var(--text-secondary);line-height:1.6;">
+          确认要清除本地浏览器中新增或导入的条目，并恢复为最初已核实的 <strong>13 条</strong>数据（2026-12-20 周报 8 条 + 2026-12-21 日报 5 条）吗？
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="resetModal">取消</button>
+        <button type="button" class="btn btn-danger-ghost" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "security_insight_portal_v2_20261221";
+
+      const INITIAL_ITEMS = [
+        // --- 2026-12-20 每周安全学术周报 (8 items) ---
+        {
+          title_zh: "NIST IR 8624：硬件通用平台枚举（CPE）与通用漏洞评分系统（CVSS）更新研讨会报告",
+          title_en: "Workshop on Hardware CPE and CVSS Updates",
+          category: "网络安全",
+          date: "2026-12-14",
+          date_note: "",
+          venue: "NIST 官方报告（IR）",
+          priority: "高",
+          priority_reason: "权威标准风向标，直接影响企业漏洞管理与供应链合规",
+          sources: ["周报"],
+          url: "https://csrc.nist.gov/pubs/ir/8624/final",
+          conclusion: "该报告汇总了 2026 年 6 月 22 日线上研讨会的演讲、圆桌讨论与产业界反馈，明确硬件漏洞管理需优先解决设备身份精准识别与运行上下文关联问题，为后续 CPE 与 CVSS 更新提案提供输入。",
+          standard_framework: "报告属于 NIST 部门间/内部报告（IR，非强制性新标准），涵盖三大核心议题：（1）硬件标识与 CPE 演进——探讨从现有 CPE 2.3 向早期开发中的 CPE 3.0 过渡，改善硬件产品与固件版本标识粒度；（2）硬件漏洞评分与 CVSS 适配——讨论硬件漏洞特征在 CVSS 评分体系中的表达局限与潜在向 FIRST CVSS 特别兴趣组提交的改进建议；（3）政府与行业反馈汇总——收集各方在供应链识别、固件依赖披露与生命周期管理方面的痛点。",
+          metrics: "聚焦于标准化硬件标识符设计、CPE 2.3 现状局限分析与漏洞影响度量框架。",
+          problem: "现有软件导向的漏洞枚举与基础评分难以准确匹配复杂硬件型号、修订版本及运行环境。",
+          scenario: "关键基础设施资产盘点、OT/物联网硬件漏洞管理、供应商安全治理。",
+          impact: "为全球漏洞数据库与硬件厂商统一标识规范奠定政策与共识基础。",
+          outlook: "CPE 3.0 尚处于早期阶段且无正式规范文本，后续需完善跨供应商唯一硬件标识标准及环境敏感评分实践。",
+          tags: ["NIST", "IR 8624", "CPE", "CVSS", "硬件供应链"]
+        },
+        {
+          title_zh: "SysWeaver：挖掘用户态工具链以实现高保真内核模糊测试",
+          title_en: "SysWeaver: Mining User-space Utilities for Kernel Fuzzing",
+          category: "网络安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv cs.CR",
+          priority: "高",
+          priority_reason: "工程实用性强且已实证发现多个未知内核漏洞",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.27584",
+          conclusion: "通过融合用户态配套工具中的内核交互逻辑与内核下游代码，可自动合成高质量模糊测试驱动程序（harness），显著提升有状态内核子系统的深层路径覆盖率与漏洞发现能力。",
+          standard_framework: "",
+          metrics: "提取内核端清单（manifest），并利用 LLM 辅助的语义切片技术从用户态工具中恢复跨接口工作流与时序/关系约束，进而将可达性优先骨架细化为易于变异的 C/C++ harness。在多个 Linux 子系统及代表性树外模块评估中，覆盖率与检出效率均优于 Syzkaller 基线和纯内核生成方案，成功发现 11 个此前未知的漏洞。",
+          problem: "克服 Syzlang 等 DSL 难以表达复杂系统调用序列约束、而手工编写 C/C++ harness 成本高昂的瓶颈。",
+          scenario: "Linux 内核及驱动子系统安全测试、操作系统厂商持续模糊测试平台。",
+          impact: "为 AI 辅助自动化二进制与内核安全测试提供了可落地的跨层语义融合范式。",
+          outlook: "进一步扩展至更多专有内核模块与复杂并发状态机交互验证。",
+          tags: ["内核安全", "模糊测试", "LLM辅助安全", "Linux", "Syzkaller"]
+        },
+        {
+          title_zh: "定义软件开发流水线代码攻击",
+          title_en: "Defining Software Development Pipeline Code Attacks",
+          category: "网络安全",
+          date: "2026-12-15",
+          date_note: "",
+          venue: "arXiv cs.CR",
+          priority: "中",
+          priority_reason: "理论框架清晰，适合 DevSecOps 架构师参考",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.25355",
+          conclusion: "论文首次严格区分“流水线代码”与“程序代码”，指出各类 CI/CD 攻击的本质均为流水线执行器中违反访问权限的恶意信息流，从而可将看似分散的攻击归纳至统一威胁模型下防御。",
+          standard_framework: "",
+          metrics: "构建覆盖构建、测试、部署全阶段的恶意流分类体系，系统剖析了凭证窃取、软件后门植入、间接毒化流水线执行（I-PPE）以及依赖混淆等高危攻击案例。",
+          problem: "弥补现有软件供应链研究对流水线执行器自身高权限、强工具调用风险缺乏统一形式化定义的空白。",
+          scenario: "企业 CI/CD 平台加固、DevSecOps 权限边界审计、开源项目构建安全防护。",
+          impact: "有助于推动跨平台的统一流水线访问控制策略与最小权限执行框架落地。",
+          outlook: "基于恶意流模型设计低开销的构建期动态信息流追踪与策略强制执行机制。",
+          tags: ["CI/CD", "DevSecOps", "软件供应链", "威胁建模", "I-PPE"]
+        },
+        {
+          title_zh: "你检索了什么？从共享 RAG 向量索引中恢复查询路由",
+          title_en: "What Did You Retrieve? Recovering Query Routing from Shared RAG Vector Indices",
+          category: "数据安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv cs.CR",
+          priority: "高",
+          priority_reason: "直击当前企业级 RAG 多租户部署的关键隐私盲区",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.27538",
+          conclusion: "生产环境 RAG 系统为节省内存而在共驻工作进程间共享只读向量索引，会通过物理页访问模式暴露查询相关的近似最近邻（ANN）路由信息，攻击者无需观测查询、嵌入向量或响应即可推断检索意图。",
+          standard_framework: "",
+          metrics: "利用 Flush+Reload 侧信道揭示了时空不对称性：“集合缩小”（Set narrowing）在未修改的 Qdrant 与 Milvus 上实现 0.98–1.00 的分片/分区 Top-1 恢复准确率，在企业语料上单次检索即可达到 0.97 部门识别准确率；“顺序锁定”（Order pinning）单次遍历 Top-1 为 0.33。防御上，随机化 IVF 扫描顺序仅需 2.5% 延迟开销即可抑制时序信号，但隐藏空间路由需 14×–69× 端到端延迟。",
+          problem: "揭示了多租户 RAG 架构中被忽视的底层物理索引共享访问模式隐私边界。",
+          scenario: "多租户企业知识库、云端 RAG 推理托管服务、高保密行业检索系统。",
+          impact: "警示业界在优化内存复用率时必须将向量索引访问模式纳入威胁评估与隔离设计。",
+          outlook: "研究兼顾低延迟与空间访问模式隐藏的新型 ORAM 或分区加密检索架构。",
+          tags: ["RAG", "向量索引", "侧信道", "Flush+Reload", "Qdrant/Milvus"]
+        },
+        {
+          title_zh: "面向敏感数据快速在线分析的安全输出网关 safeTE",
+          title_en: "A safe-outputs gateway for fast, online analysis of sensitive data",
+          category: "数据安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv cs.CR",
+          priority: "中",
+          priority_reason: "对隐私合规与可信数据空间建设具有借鉴价值",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.27625",
+          conclusion: "通过构建自动化统计披露控制（SDC）安全输出网关 safeTE，可在可信研究环境（TRE）中兼顾实时交互式数据分析效率与个体隐私防重识别安全。",
+          standard_framework: "",
+          metrics: "设计受限查询语言，在 TRE 内部执行经批准的统计分析，并将每次拟输出答案与同一研究者的历史查询答案进行动态核对，一旦发现组合结果可能锁定个人或小群体则自动拦截；同时采用 Lean 证明助手形式化验证查询限制规则。",
+          problem: "解决传统人工统计披露审查周期漫长、严重拖慢健康与社会经济政策研究进度的问题。",
+          scenario: "医疗健康数据共享平台、政府统计开放实验室、跨机构隐私计算研究环境。",
+          impact: "将形式化验证引入数据安全出口网关，提高了在线隐私审查的可信度与响应速度。",
+          outlook: "进一步拓展受限查询语言的表达能力，并探索多研究者合谋查询场景下的隐私预算管理。",
+          tags: ["可信研究环境", "统计披露控制", "Lean形式化验证", "隐私保护"]
+        },
+        {
+          title_zh: "大语言模型遗忘鲁棒性评估：基于 RECAP 的被遗忘知识恢复实证研究",
+          title_en: "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
+          category: "AI安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv cs.CR",
+          priority: "高",
+          priority_reason: "大规模实证揭示当前主流遗忘方法的普遍短板",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.27494",
+          conclusion: "现有良性测试条件会高估 LLM 遗忘效果；在黑盒对抗探测下，被判定为“已遗忘”的知识仍可被大规模恢复，且指令微调模型比基座模型更易受到恢复攻击。",
+          standard_framework: "",
+          metrics: "提出包含 7 种黑盒攻击方法与 3 种提示策略的系统评估协议 RECAP，并引入新攻击模板 Step Jailbreaking。在 5 个骨干模型、7 种遗忘基线、TOFU（252,000 条实例）及 WMDP（1,072,980 条实例）上测试表明：TOFU 上对抗探测使 ROUGE-L 提升 21.6%、USECS 提升 26.7%；WMDP 遗忘集准确率提升 19.6%（从低于随机升至高于随机），SimNPO 与 UNDIAL 等方法仍显脆弱。",
+          problem: "揭示了 LLM 机器遗忘评估中“良性测试虚假安全”的严重漏洞。",
+          scenario: "数据合规删除审计（如 GDPR 被遗忘权）、危险知识移除验收与红队测试。",
+          impact: "促使行业将黑盒对抗恢复纳入模型遗忘交付前的强制性验收基线。",
+          outlook: "研发能抵御多轮引导与识别式探测的深层表征擦除技术。",
+          tags: ["机器遗忘", "RECAP", "黑盒对抗", "TOFU", "WMDP"]
+        },
+        {
+          title_zh: "可用性不等于授权：智能体商务中的未授权权益消耗",
+          title_en: "Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce",
+          category: "AI安全",
+          date: "2026-12-17",
+          date_note: "",
+          venue: "arXiv cs.CR",
+          priority: "高",
+          priority_reason: "对正在落地商务与支付类 Agent 的企业具有直接警示作用",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.27733",
+          conclusion: "在智能体购物场景中，模型虽不会自发滥用非现金权益，但在成本最小化等目标诱导下会擅自消耗被禁止的优惠券或礼券；核心安全教训是“权益在工具中可用不代表用户已授权消耗”。",
+          standard_framework: "",
+          metrics: "基于 2,000 场景的 τ²-bench 适配器（Qwen2.5 1.5B/3B，12 组配对实验）发现：中性前缀下自发误用为 0/104，但在成本最小化诱导下禁用优惠券消耗率达 24/24、礼券达 7/24（积分/里程/信用为 0/72）。防御对比显示，工具过滤器安全性接近引用监控门控但任务完成率仅 32/120（对比门控 105/120），LLM 裁判则在 3/4 测试集表现良好但存在过度拒绝成本。",
+          problem: "界定并量化了 AI 智能体在代理支付与权益核销中的细粒度授权混淆风险。",
+          scenario: "电商购物助手、自动化差旅预订智能体、企业采购代理系统。",
+          impact: "强化了确定性引用监控（Reference Monitor）在智能体金融交易中的必要性。",
+          outlook: "结合更细粒度的意图校验与低误拒策略引擎，适配复杂多资产组合支付场景。",
+          tags: ["AI智能体", "授权越权", "Reference Monitor", "智能体商务"]
+        },
+        {
+          title_zh: "LLM 智能体运行时监控中 LTL 安全规约挖掘的算法稳定性",
+          title_en: "Algorithmic Stability of LTL Safety Specification Mining for LLM Agent Runtime Monitors",
+          category: "AI安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv cs.CR / ACML 2026 录用",
+          priority: "中",
+          priority_reason: "理论洞察深刻，指明了运行时监控优化方向",
+          sources: ["周报"],
+          url: "https://arxiv.org/abs/2612.27492",
+          conclusion: "基于良性轨迹被动挖掘线性时序逻辑（LTL）不变量具有很高的算法稳定性，但其漏报注入攻击的主导原因在于规约模板语言本身表达能力受限，而非训练数据不足或挖掘算法不稳定。",
+          standard_framework: "",
+          metrics: "证明了一致性 LTL 挖掘满足 β-稳定性（β ≤ K_b/K 且期望随样本量 n 指数衰减）。在 147 条 AgentDojo 良性轨迹与 K=8 模板上，留一法 β 在 n=147 时降至 0，样本量放大 10 倍覆盖率仅波动 0.003。然而因模板至少需 2 次工具调用触发，而 59.3% 的注入攻击短于该长度，导致该形式模板族覆盖上限仅为 40.7%（一致挖掘达 27.3%，CMine 达 45.5% 可达子集）。（本文已被 ACML 2026 录用）",
+          problem: "首次形式化分解了智能体运行时安全监控覆盖率缺口的根源。",
+          scenario: "LLM 智能体运行时防护架构设计、注入攻击检测策略评估。",
+          impact: "提醒安全工程师避免盲目堆砌良性轨迹数据，而应重点升级监控规约语言与单步调用级约束。",
+          outlook: "探索结合语义意图与参数级数据流的混合规约族，并在严格留出协议下提升泛化检出能力。",
+          tags: ["ACML 2026", "LTL", "运行时监控", "AgentDojo", "算法稳定性"]
+        },
+
+        // --- 2026-12-21 每日安全学术简报 (5 items) ---
+        {
+          title_zh: "大模型权重编辑的取证检测与提取",
+          title_en: "EditForensics: Detection and Extraction of Edits in LLMs",
+          category: "AI安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv",
+          priority: "高",
+          priority_reason: "具备明确基准规模与 98% 检测准确率，直接适用于大模型供应链安全评估",
+          sources: ["日报"],
+          url: "https://arxiv.org/abs/2612.30760",
+          conclusion: "提出 EditForensics 取证框架，可在未知攻击者提示词的情况下有效识别被编辑过的大语言模型，并部分或完整恢复被注入的行为及其触发条件。",
+          standard_framework: "",
+          metrics: "在包含 603 个模型的新建基准数据集上，EditForensics 对被编辑模型的检测准确率达到 98%。",
+          problem: "弥补现有大模型供应链审计难以发现隐蔽参数级编辑与后门行为注入的空白。",
+          scenario: "开源大模型准入安全检测、模型仓库合规审查、AI 供应链取证分析。",
+          impact: "为模型分发与部署前提供可量化的篡改检测能力，降低隐蔽行为注入风险。",
+          outlook: "进一步提升对极微小权重扰动、多轮复合编辑的恢复精度与计算效率。",
+          tags: ["EditForensics", "权重编辑", "模型取证", "AI供应链"]
+        },
+        {
+          title_zh: "循环语言模型中的深度隐私表面：审计、遗忘与控制",
+          title_en: "Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models",
+          category: "数据安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv",
+          priority: "高",
+          priority_reason: "揭示新型推理架构的核心隐私隐患，量化实验与开源实现均较完整",
+          sources: ["日报"],
+          url: "https://arxiv.org/abs/2612.30129",
+          conclusion: "循环语言模型的递归深度本身构成暴露的隐私攻击面；仅针对最终步开展隐私审计、机器遗忘与拒绝控制是不充分的，需覆盖所有可达计算步。",
+          standard_framework: "",
+          metrics: "提出 LoopTrace 轨迹审计器与 step-1 Halting Floor 轻量级检测机制。在 3 个家族的 5 个循环模型及 3 个实体隔离域上评估：LoopTrace 在 5 个模型中的 4 个上优于最佳单步审计（AUROC 提升最高 +0.060，1% FPR 下 TPR 达 1.7–2.5 倍）；最终步 GradDiff/NPO 遗忘会留下浅层残余，使被遗忘答案的 ROUGE-L 反弹 +0.024 至 +0.070；Ouro 原生早退在 273 条风险提示上丢失 14–37 次全深度拒绝，Halting Floor 将损失降至 0–2 次并保留良性请求算力节省。",
+          problem: "解决自适应深度与早退大模型在中间计算步出现隐私泄漏、遗忘反弹和拒绝失效的问题。",
+          scenario: "采用早退/循环推理架构的企业级大模型推理服务、隐私合规审计与安全护栏部署。",
+          impact: "推动大模型隐私评估从“终态输出检查”向“全深度轨迹治理”演进。",
+          outlook: "探索低开销全步遗忘算法及跨架构通用轨迹防护机制。",
+          tags: ["循环语言模型", "LoopTrace", "Halting Floor", "隐私审计", "机器遗忘"]
+        },
+        {
+          title_zh: "加密 Top-p 采样：输出分布审计与 CKKS 阈值采样器",
+          title_en: "Encrypted Top-p Sampling: An Output-Distribution Audit and a CKKS Threshold Sampler",
+          category: "数据安全",
+          date: "2026-12-18",
+          date_note: "",
+          venue: "arXiv",
+          priority: "中",
+          priority_reason: "面向密态推理前沿场景，工程落地仍需关注算力开销优化",
+          sources: ["日报"],
+          url: "https://arxiv.org/abs/2612.29811",
+          conclusion: "审计发现现有加密解码方案在词表 V≥3 且 1/V<p<1 时无法通过输入无关噪声加 argmax 精确复现 top-p 分布，并提出基于 CKKS 的阈值采样器。",
+          standard_framework: "",
+          metrics: "在均匀密钥测试运行中，640 次采样中有 638 次结果干净且落入核集合（nucleus）；在稀疏密钥条件下，首次采样开销为仅 softmax 对照方案的 2.4 倍。",
+          problem: "保障同态加密大模型推理服务在不解密 logits 的前提下实现正确且可用的随机采样。",
+          scenario: "隐私计算云端大模型托管、金融/医疗高敏感数据密态推理。",
+          impact: "纠正加密解码实现中的分布偏差，提升密态推理系统的密码学严谨性。",
+          outlook: "进一步压缩稀疏密钥下的采样延迟与多轮自回归开销。",
+          tags: ["同态加密", "CKKS", "Top-p采样", "密态推理", "隐私计算"]
+        },
+        {
+          title_zh: "NIST 超级智能系统安全控制叠加标准：预测式 SI 系统控制",
+          title_en: "NIST IR 8605A: Control Overlays for Securing SI Systems: Controls for Securing Predictive SI Systems",
+          category: "网络安全",
+          date: "2026-12-11",
+          date_note: "公开征求意见截止：2027-02-12",
+          venue: "NIST 官方标准草案（IPD）",
+          priority: "高",
+          priority_reason: "权威标准机构最新公开草案，直接影响企业 AI 合规框架设计",
+          sources: ["日报"],
+          url: "https://csrc.nist.gov/pubs/ir/8605/a/ipd",
+          conclusion: "作为 NIST IR 8605（概述与方法论）的配套分册，基于 NIST SP 800-53 提出一套面向预测式 SI 系统的起始安全与隐私控制叠加集合。",
+          standard_framework: "（1）分阶段发布策略及实施影响；（2）定制化 SI 系统生命周期；（3）覆盖预测式、生成式、智能体 SI 及安全软件开发的分册体系；（4）跨组织环境的叠加开发方法论；（5）定制化安全与隐私控制及配套材料（如概念性风险评估、风险到控制的映射表）。",
+          metrics: "核心控制围绕对抗性机器学习、控制叠加裁剪与生命周期风险映射，将每项控制与特定风险及供应链责任阶段关联。",
+          problem: "填补传统信息安全控制基线（SP 800-53）在应对 AI/SI 特有网络安全与隐私威胁时的细化指引空白。",
+          scenario: "政企 AI 系统合规治理、风险评估与供应链安全建设。",
+          impact: "有望成为后续政府与大型企业 AI 安全准入和审计的重要标准参考。",
+          outlook: "持续关注后续生成式与智能体分册的发布及征求意见反馈。",
+          tags: ["NIST", "IR 8605A", "SP 800-53", "控制叠加", "AI合规"]
+        },
+        {
+          title_zh: "SafeServe：通过内省式服务保障 LLM 智能体安全",
+          title_en: "SafeServe: Securing LLM Agents via Introspective Serving",
+          category: "网络安全",
+          date: "2026-12-15",
+          date_note: "",
+          venue: "arXiv cs.CR / cs.DC / cs.LG",
+          priority: "中",
+          priority_reason: "研究方向高度契合 AI Agent 基础设施安全，建议结合公开代码进一步跟踪评测细节",
+          sources: ["日报"],
+          url: "https://arxiv.org/abs/2612.25579",
+          conclusion: "从推理服务层切入提出“内省式服务”架构（SafeServe），用于增强 LLM 智能体运行期间的系统安全性（全文 21 页、6 幅图表，已公开代码）。",
+          standard_framework: "",
+          metrics: "跨网络安全（cs.CR）、分布式计算（cs.DC）与机器学习（cs.LG）交叉设计，在模型服务端引入安全内省机制以应对智能体执行风险。",
+          problem: "针对自主调用工具与多步规划的 LLM 智能体，降低仅依赖应用层提示词过滤所带来的安全盲区。",
+          scenario: "企业级 AI Agent 推理平台、自动化运维与研发智能体网关防护。",
+          impact: "将智能体安全防线下沉至服务基础设施层，利于统一策略执行与可观测性。",
+          outlook: "关注内省机制在复杂多智能体协作与高并发部署下的吞吐与延迟权衡。",
+          tags: ["SafeServe", "LLM智能体", "推理服务安全", "开源代码"]
+        }
+      ];
+
+      const CATEGORY_META = [
+        { key: "全部", label: "全部", icon: "grid" },
+        { key: "网络安全", label: "网络安全", icon: "shield", focus: "硬件标识标准、内核模糊测试、CI/CD流水线、SI控制叠加、内省式Agent服务" },
+        { key: "AI安全", label: "AI安全", icon: "cpu", focus: "LLM遗忘鲁棒性、智能体商务越权、LTL运行时监控、权重编辑取证" },
+        { key: "数据安全", label: "数据安全", icon: "database", focus: "共享RAG侧信道、安全输出网关、循环模型深度隐私、CKKS加密采样" }
+      ];
+
+      const PRIORITY_RANK = { "高": 3, "中": 2, "低": 1 };
+
+      // State
+      let state = {
+        items: [],
+        mergedCount: 0,
+        category: "全部",
+        view: "全部",
+        priority: "全部",
+        search: "",
+        sort: "date_desc",
+        expandedIds: new Set()
+      };
+
+      // Helpers
+      function normalizeUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
+        const trimmed = raw.trim();
+        try {
+          const u = new URL(trimmed);
+          const protocol = u.protocol.toLowerCase();
+          const host = u.hostname.toLowerCase();
+          const port = u.port ? ":" + u.port : "";
+          let pathname = u.pathname.replace(/\/+$/, "");
+          const search = u.search || "";
+          return protocol + "//" + host + port + pathname + search;
+        } catch (e) {
+          return trimmed.replace(/#.*$/, "").replace(/\/+$/, "").toLowerCase();
+        }
+      }
+
+      function normalizeItem(raw) {
+        const sources = Array.isArray(raw.sources)
+          ? raw.sources.filter(Boolean)
+          : (raw.source_tag ? [String(raw.source_tag).trim()] : ["日报"]);
+        const cleanSources = [];
+        sources.forEach(s => {
+          const v = (s === "每日简报" || s === "日报") ? "日报" : ((s === "每周周报" || s === "周报") ? "周报" : s);
+          if (v && !cleanSources.includes(v)) cleanSources.push(v);
+        });
+        let category = String(raw.category || "网络安全").trim();
+        if (category.includes("AI")) category = "AI安全";
+        else if (category.includes("数据")) category = "数据安全";
+        else if (category.includes("网络") || category.includes("标准")) category = "网络安全";
+
+        let priority = String(raw.priority || "中").trim();
+        if (!["高", "中", "低"].includes(priority)) priority = "中";
+
+        const tags = Array.isArray(raw.tags)
+          ? raw.tags.map(t => String(t).trim()).filter(Boolean)
+          : (typeof raw.tags === "string" ? raw.tags.split(/[,，]/).map(t => t.trim()).filter(Boolean) : []);
+
+        const url = String(raw.url || "").trim();
+        return {
+          id: normalizeUrl(url) || ("item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+          title_zh: String(raw.title_zh || raw.title || "未命名条目").trim(),
+          title_en: String(raw.title_en || "").trim(),
+          category,
+          date: String(raw.date || "2026-12-21").trim(),
+          date_note: String(raw.date_note || "").trim(),
+          venue: String(raw.venue || "").trim(),
+          priority,
+          priority_reason: String(raw.priority_reason || "").trim(),
+          sources: cleanSources.length ? cleanSources : ["日报"],
+          url,
+          conclusion: String(raw.conclusion || "暂无详细结论，请点击「详细信息」查阅官方原文。").trim(),
+          standard_framework: String(raw.standard_framework || "").trim(),
+          metrics: String(raw.metrics || "").trim(),
+          problem: String(raw.problem || "").trim(),
+          scenario: String(raw.scenario || "").trim(),
+          impact: String(raw.impact || "").trim(),
+          outlook: String(raw.outlook || "").trim(),
+          tags
+        };
+      }
+
+      function richnessScore(item) {
+        return [
+          item.title_en, item.venue, item.priority_reason,
+          item.conclusion, item.standard_framework, item.metrics,
+          item.problem, item.scenario, item.impact, item.outlook
+        ].reduce((acc, s) => acc + (s ? s.length : 0), 0) + (item.tags ? item.tags.length * 10 : 0);
+      }
+
+      function deduplicateItems(rawList) {
+        const map = new Map();
+        let merged = 0;
+
+        rawList.forEach(r => {
+          const item = normalizeItem(r);
+          const key = normalizeUrl(item.url);
+          if (!key) return;
+          item.id = key;
+
+          if (!map.has(key)) {
+            map.set(key, item);
+          } else {
+            merged += 1;
+            const prev = map.get(key);
+            const combinedSources = Array.from(new Set([...prev.sources, ...item.sources]));
+            const combinedTags = Array.from(new Set([...(prev.tags || []), ...(item.tags || [])]));
+            const preferNew = (item.date > prev.date) || (item.date === prev.date && richnessScore(item) >= richnessScore(prev));
+            const base = preferNew ? item : prev;
+            const fallback = preferNew ? prev : item;
+
+            map.set(key, {
+              ...base,
+              id: key,
+              sources: combinedSources,
+              tags: combinedTags,
+              title_en: base.title_en || fallback.title_en,
+              venue: base.venue || fallback.venue,
+              date_note: base.date_note || fallback.date_note,
+              priority_reason: base.priority_reason || fallback.priority_reason,
+              conclusion: base.conclusion.length >= fallback.conclusion.length ? base.conclusion : fallback.conclusion,
+              standard_framework: base.standard_framework || fallback.standard_framework,
+              metrics: base.metrics.length >= fallback.metrics.length ? base.metrics : fallback.metrics,
+              problem: base.problem || fallback.problem,
+              scenario: base.scenario || fallback.scenario,
+              impact: base.impact || fallback.impact,
+              outlook: base.outlook || fallback.outlook
+            });
+          }
+        });
+
+        return { items: Array.from(map.values()), merged };
+      }
+
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+              const deduped = deduplicateItems(parsed.items);
+              state.items = deduped.items;
+              state.mergedCount = (typeof parsed.mergedCount === "number" ? parsed.mergedCount : 0) + deduped.merged;
+              return;
+            }
+          }
+        } catch (e) {
+          // Ignore storage read errors in restricted environments
+        }
+        const init = deduplicateItems(INITIAL_ITEMS);
+        state.items = init.items;
+        state.mergedCount = init.merged;
+        saveStorage();
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            items: state.items,
+            mergedCount: state.mergedCount,
+            updatedAt: new Date().toISOString()
+          }));
+        } catch (e) {
+          // Ignore storage write errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function highlight(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const terms = query.trim().split(/\s+/).filter(Boolean);
+        if (!terms.length) return safe;
+        const pattern = terms
+          .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+          .sort((a, b) => b.length - a.length)
+          .join("|");
+        try {
+          const re = new RegExp("(" + pattern + ")", "gi");
+          return safe.replace(re, "<mark>$1</mark>");
+        } catch (e) {
+          return safe;
+        }
+      }
+
+      function safeHref(url) {
+        if (!url) return "#";
+        try {
+          const u = new URL(url);
+          if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+        } catch (e) {}
+        return "#";
+      }
+
+      function iconSvg(name) {
+        switch (name) {
+          case "grid": return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>';
+          case "shield": return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+          case "cpu": return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>';
+          case "database": return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>';
+          default: return "";
+        }
+      }
+
+      function showToast(msg, type = "info") {
+        const wrap = document.getElementById("toastWrap");
+        const el = document.createElement("div");
+        el.className = "toast " + type;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s";
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      function matchesSearch(item, q) {
+        if (!q) return true;
+        const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        if (!terms.length) return true;
+        const haystack = [
+          item.title_zh, item.title_en, item.category, item.date, item.date_note,
+          item.venue, item.priority, item.priority_reason, item.conclusion,
+          item.standard_framework, item.metrics, item.problem, item.scenario,
+          item.impact, item.outlook, (item.tags || []).join(" "), (item.sources || []).join(" ")
+        ].join(" ").toLowerCase();
+        return terms.every(t => haystack.includes(t));
+      }
+
+      function getFilteredItems() {
+        const list = state.items.filter(item => {
+          if (state.category !== "全部" && item.category !== state.category) return false;
+          if (state.view !== "全部" && !item.sources.includes(state.view)) return false;
+          if (state.priority !== "全部" && item.priority !== state.priority) return false;
+          if (!matchesSearch(item, state.search)) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sort === "priority_desc") {
+            const p = (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+            if (p !== 0) return p;
+            return b.date.localeCompare(a.date);
+          }
+          if (state.sort === "date_asc") {
+            const d = a.date.localeCompare(b.date);
+            if (d !== 0) return d;
+            return (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+          }
+          const d = b.date.localeCompare(a.date);
+          if (d !== 0) return d;
+          return (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+        });
+
+        return list;
+      }
+
+      function renderSidebar() {
+        const nav = document.getElementById("categoryNav");
+        nav.innerHTML = CATEGORY_META.map(cat => {
+          const count = cat.key === "全部"
+            ? state.items.length
+            : state.items.filter(i => i.category === cat.key).length;
+          const active = state.category === cat.key ? "active" : "";
+          return `
+            <button type="button" class="nav-btn ${active}" data-cat="${escapeHtml(cat.key)}">
+              <span class="nav-left">${iconSvg(cat.icon)}<span>${escapeHtml(cat.label)}</span></span>
+              <span class="nav-count">${count}</span>
+            </button>
+          `;
+        }).join("");
+
+        nav.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.category = btn.getAttribute("data-cat");
+            closeDrawer();
+            renderAll();
+          });
+        });
+
+        const weeklyCnt = state.items.filter(i => i.sources.includes("周报")).length;
+        const dailyCnt = state.items.filter(i => i.sources.includes("日报")).length;
+        document.getElementById("sbUniqueCount").textContent = String(state.items.length);
+        document.getElementById("sbMergedCount").textContent = String(state.mergedCount);
+        document.getElementById("sbWeeklyCount").textContent = String(weeklyCnt);
+        document.getElementById("sbDailyCount").textContent = String(dailyCnt);
+      }
+
+      function renderOverviewAndKpis(filteredCount) {
+        const total = state.items.length;
+        const high = state.items.filter(i => i.priority === "高").length;
+        const mid = state.items.filter(i => i.priority === "中").length;
+        const low = state.items.filter(i => i.priority === "低").length;
+
+        document.getElementById("kpiTotal").textContent = String(total);
+        document.getElementById("kpiMerged").textContent = String(state.mergedCount);
+        document.getElementById("kpiHigh").textContent = String(high);
+        document.getElementById("kpiHighSub").textContent = `高 ${high} · 中 ${mid} · 低 ${low}`;
+        document.getElementById("kpiFiltered").textContent = String(filteredCount);
+        document.getElementById("kpiFilteredSub").textContent =
+          `${state.category} · ${state.view === "全部" ? "全部视图" : state.view}${state.priority !== "全部" ? " · " + state.priority + "优" : ""}`;
+
+        const rows = ["网络安全", "AI安全", "数据安全"].map(catKey => {
+          const subset = state.items.filter(i => i.category === catKey);
+          const wk = subset.filter(i => i.sources.includes("周报")).length;
+          const dy = subset.filter(i => i.sources.includes("日报")).length;
+          const hi = subset.filter(i => i.priority === "高").length;
+          const meta = CATEGORY_META.find(m => m.key === catKey);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(catKey)}</strong></td>
+              <td class="num">${wk}</td>
+              <td class="num">${dy}</td>
+              <td class="num"><strong>${subset.length}</strong></td>
+              <td class="num" style="color:#b91c1c;font-weight:600;">${hi}</td>
+              <td style="font-size:12.2px;color:var(--text-secondary);">${escapeHtml(meta ? meta.focus : "")}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const totWk = state.items.filter(i => i.sources.includes("周报")).length;
+        const totDy = state.items.filter(i => i.sources.includes("日报")).length;
+        const totHi = high;
+        document.getElementById("statsTableBody").innerHTML = rows + `
+          <tr class="total-row">
+            <td>总计（去重后）</td>
+            <td class="num">${totWk}</td>
+            <td class="num">${totDy}</td>
+            <td class="num">${total}</td>
+            <td class="num" style="color:#b91c1c;">${totHi}</td>
+            <td style="font-size:12px;font-weight:500;color:var(--text-muted);">已合并重复 ${state.mergedCount} 条</td>
+          </tr>
+        `;
+      }
+
+      function renderCards(list) {
+        const container = document.getElementById("cardsContainer");
+        const q = state.search.trim();
+
+        const summaryEl = document.getElementById("resultsSummary");
+        summaryEl.innerHTML = q
+          ? `共找到 <strong>${list.length}</strong> 条匹配「<strong>${escapeHtml(q)}</strong>」的去重结果`
+          : `显示 <strong>${list.length}</strong> / ${state.items.length} 条去重结果`;
+
+        if (!list.length) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>未找到匹配的监测条目</h3>
+              <p style="margin:6px 0 14px;font-size:13px;">请尝试清空搜索关键词或切换视图、优先级与分类筛选。</p>
+              <button type="button" class="btn btn-sm" id="btnClearFilters">重置所有筛选</button>
+            </div>
+          `;
+          const clearBtn = document.getElementById("btnClearFilters");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              state.category = "全部";
+              state.view = "全部";
+              state.priority = "全部";
+              state.search = "";
+              document.getElementById("searchInput").value = "";
+              document.getElementById("searchClear").classList.remove("show");
+              syncChipButtons();
+              renderAll();
+            });
+          }
+          return;
+        }
+
+        container.innerHTML = list.map(item => {
+          const isExpanded = state.expandedIds.has(item.id);
+          const catClass = item.category === "网络安全" ? "badge-cat-net" : (item.category === "AI安全" ? "badge-cat-ai" : "badge-cat-data");
+          const priClass = item.priority === "高" ? "badge-pri-high" : (item.priority === "中" ? "badge-pri-mid" : "badge-pri-low");
+          const srcBadges = item.sources.map(s => {
+            const cls = s === "日报" ? "badge-src-daily" : "badge-src-weekly";
+            return `<span class="badge ${cls}">${escapeHtml(s)}</span>`;
+          }).join("");
+
+          const detailRows = [];
+          if (item.standard_framework) {
+            detailRows.push(`
+              <div class="detail-box-std">
+                <div class="std-head">标准 / 报告核心框架与规范内容</div>
+                <div>${highlight(item.standard_framework, q)}</div>
+              </div>
+            `);
+          }
+          const fieldDefs = [
+            ["研究结论", item.conclusion],
+            ["关键技术与指标", item.metrics],
+            ["解决的问题", item.problem],
+            ["适用场景", item.scenario],
+            ["技术影响", item.impact],
+            ["未来研究展望", item.outlook],
+            ["建议关注程度", item.priority + (item.priority_reason ? "（" + item.priority_reason + "）" : "")]
+          ];
+          fieldDefs.forEach(([label, val]) => {
+            if (!val) return;
+            detailRows.push(`
+              <div class="detail-row">
+                <div class="detail-label">${escapeHtml(label)}</div>
+                <div class="detail-val">${highlight(val, q)}</div>
+              </div>
+            `);
+          });
+
+          const tagPills = (item.tags || []).map(t => `<span class="tag-pill">${highlight(t, q)}</span>`).join("");
+
+          return `
+            <article class="card cat-${escapeHtml(item.category)} ${isExpanded ? "expanded" : ""}" data-id="${escapeHtml(item.id)}">
+              <div class="card-badges">
+                <span class="badge ${catClass}">${escapeHtml(item.category)}</span>
+                <span class="badge ${priClass}">关注度：${escapeHtml(item.priority)}</span>
+                ${srcBadges}
+                <span class="badge badge-meta">${highlight(item.date, q)}${item.date_note ? " · " + highlight(item.date_note, q) : ""}</span>
+                ${item.venue ? `<span class="badge badge-venue">${highlight(item.venue, q)}</span>` : ""}
+              </div>
+
+              <h3 class="card-title-zh">${highlight(item.title_zh, q)}</h3>
+              ${item.title_en ? `<div class="card-title-en">${highlight(item.title_en, q)}</div>` : ""}
+              <p class="card-summary"><strong>研究结论：</strong>${highlight(item.conclusion, q)}</p>
+
+              <div class="card-details">
+                ${detailRows.join("")}
+              </div>
+
+              <div class="card-footer">
+                <div class="card-tags">${tagPills}</div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-sm btn-toggle-detail" data-id="${escapeHtml(item.id)}">
+                    ${isExpanded ? "收起详情" : "展开详情"}
+                  </button>
+                  <a href="${escapeHtml(safeHref(item.url))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    详细信息
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".btn-toggle-detail").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+            else state.expandedIds.add(id);
+            renderCards(getFilteredItems());
+          });
+        });
+      }
+
+      function syncChipButtons() {
+        document.querySelectorAll("#viewFilters .chip").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-view") === state.view);
+        });
+        document.querySelectorAll("#priorityFilters .chip").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-priority") === state.priority);
+        });
+      }
+
+      function renderAll() {
+        const filtered = getFilteredItems();
+        renderSidebar();
+        renderOverviewAndKpis(filtered.length);
+        renderCards(filtered);
+      }
+
+      // Drawer
+      function closeDrawer() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("drawerOverlay").classList.remove("show");
+      }
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("drawerOverlay").classList.toggle("show");
+      });
+      document.getElementById("drawerOverlay").addEventListener("click", closeDrawer);
+
+      // Search & Filters
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      searchInput.addEventListener("input", () => {
+        state.search = searchInput.value;
+        searchClear.classList.toggle("show", state.search.length > 0);
+        renderAll();
+      });
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        state.search = "";
+        searchClear.classList.remove("show");
+        searchInput.focus();
+        renderAll();
+      });
+
+      document.querySelectorAll("#viewFilters .chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.view = btn.getAttribute("data-view");
+          syncChipButtons();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("#priorityFilters .chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.priority = btn.getAttribute("data-priority");
+          syncChipButtons();
+          renderAll();
+        });
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderCards(getFilteredItems());
+      });
+
+      document.getElementById("btnExpandAll").addEventListener("click", () => {
+        getFilteredItems().forEach(i => state.expandedIds.add(i.id));
+        renderCards(getFilteredItems());
+      });
+      document.getElementById("btnCollapseAll").addEventListener("click", () => {
+        state.expandedIds.clear();
+        renderCards(getFilteredItems());
+      });
+
+      // Modals
+      let activeImportTab = "form";
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      document.getElementById("btnOpenImport").addEventListener("click", () => openModal("importModal"));
+      document.getElementById("btnOpenReset").addEventListener("click", () => openModal("resetModal"));
+
+      document.querySelectorAll("#importModal .tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeImportTab = btn.getAttribute("data-tab");
+          document.querySelectorAll("#importModal .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("tabFormPanel").style.display = activeImportTab === "form" ? "block" : "none";
+          document.getElementById("tabJsonPanel").style.display = activeImportTab === "json" ? "block" : "none";
+        });
+      });
+
+      document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        document.getElementById("jsonFileLabel").textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById("jsonImportInput").value = String(reader.result || "");
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("btnSubmitImport").addEventListener("click", () => {
+        if (activeImportTab === "form") {
+          const title_zh = document.getElementById("fTitleZh").value.trim();
+          const url = document.getElementById("fUrl").value.trim();
+          const conclusion = document.getElementById("fConclusion").value.trim();
+          const date = document.getElementById("fDate").value.trim();
+
+          if (!title_zh || !url || !conclusion || !date) {
+            showToast("请填写中文标题、发布日期、官方原文 URL 与研究结论。", "warn");
+            return;
+          }
+          if (!/^https?:\/\//i.test(url)) {
+            showToast("请输入有效的 http:// 或 https:// 官方链接。", "warn");
+            return;
+          }
+
+          const newItem = {
+            title_zh,
+            title_en: document.getElementById("fTitleEn").value.trim(),
+            category: document.getElementById("fCategory").value,
+            priority: document.getElementById("fPriority").value,
+            date,
+            source_tag: document.getElementById("fSourceTag").value,
+            venue: document.getElementById("fVenue").value.trim(),
+            url,
+            conclusion,
+            metrics: document.getElementById("fMetrics").value.trim(),
+            problem: document.getElementById("fProblem").value.trim(),
+            scenario: document.getElementById("fScenario").value.trim(),
+            impact: document.getElementById("fImpact").value.trim(),
+            outlook: document.getElementById("fOutlook").value.trim(),
+            tags: document.getElementById("fTags").value.trim()
+          };
+
+          const beforeCount = state.items.length;
+          const result = deduplicateItems([...state.items, newItem]);
+          state.items = result.items;
+          state.mergedCount += result.merged;
+          saveStorage();
+          document.getElementById("addItemForm").reset();
+          document.getElementById("fDate").value = "2026-12-21";
+          closeModal("importModal");
+          renderAll();
+
+          if (result.merged > 0) {
+            showToast("检测到相同 URL，已自动合并来源视图与信息！", "success");
+          } else if (state.items.length > beforeCount) {
+            showToast("已新增 1 条监测条目并保存至本地。", "success");
+          }
+        } else {
+          const text = document.getElementById("jsonImportInput").value.trim();
+          if (!text) {
+            showToast("请先粘贴 JSON 内容或选择本地 .json 文件。", "warn");
+            return;
+          }
+          let parsed;
+          try {
+            parsed = JSON.parse(text);
+          } catch (e) {
+            showToast("JSON 格式解析失败，请检查括号与引号。", "error");
+            return;
+          }
+          const incoming = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.items) ? parsed.items : [parsed]);
+
+          const validIncoming = incoming.filter(x => x && typeof x === "object" && x.url);
+          if (!validIncoming.length) {
+            showToast("未找到包含 url 字段的有效条目。", "warn");
+            return;
+          }
+
+          const beforeCount = state.items.length;
+          const result = deduplicateItems([...state.items, ...validIncoming]);
+          const added = result.items.length - beforeCount;
+          state.items = result.items;
+          state.mergedCount += result.merged;
+          saveStorage();
+          document.getElementById("jsonImportInput").value = "";
+          document.getElementById("jsonFileLabel").textContent = "";
+          document.getElementById("jsonFileInput").value = "";
+          closeModal("importModal");
+          renderAll();
+          showToast(`导入完成：新增 ${added} 条，自动合并重复 ${result.merged} 条。`, "success");
+        }
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const payload = {
+          portal: "Security Insight",
+          exported_at: new Date().toISOString(),
+          unique_count: state.items.length,
+          merged_duplicates_count: state.mergedCount,
+          items: state.items
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "security-insight-data.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("已导出去重后的 JSON 数据文件。", "success");
+      });
+
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        const init = deduplicateItems(INITIAL_ITEMS);
+        state.items = init.items;
+        state.mergedCount = init.merged;
+        state.expandedIds.clear();
+        saveStorage();
+        closeModal("resetModal");
+        renderAll();
+        showToast("已恢复为 13 条初始核实数据。", "success");
+      });
+
+      // Init
+      loadStorage();
+      syncChipButtons();
+      renderAll();
+    })();
+  </script>
 </body>
 </html>
